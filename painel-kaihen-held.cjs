@@ -66,7 +66,8 @@ async function frontend({run,folder,payload,previous,tools,send}){
   const report=await read(current.report),root=report.ownedRoot?.clones?.[0];
   check(report.session===path.basename(run)&&root,'O root FS não corresponde à conexão atual.');
   const policy=path.join(run,'switch2/ro',path.basename(run)+'-code-0400000000000037/main.npdm');
-  const image=path.join(payload,'ro/main'),pfs=path.join(folder,'switch2/ro/payload/kaihen-exefs.nsp');
+  const files=await require('./painel-kaihen.cjs').resolvePayload(payload);
+  const image=files.ro,pfs=path.join(folder,'switch2/ro/payload/kaihen-exefs.nsp');
   const imageHash=digest(await fs.readFile(image)),policyHash=digest(await fs.readFile(policy));
   await tools.build(image,policy,pfs);
   send('status',{message:'Preparando o ambiente homebrew usando a conexão 4/4 atual...'});
@@ -109,7 +110,8 @@ async function activateHeld(root,run,{send=emit,verify,probe,info,prepare=worksp
     send('kaihen_run',{path:run});
     send('kaihen_connected',{message:'Conexão 4/4 reconhecida. Não é preciso repetir os comandos no SmileBASIC.'});
     const folder=await prepare(run,config.base,config.manifest);
-    process.env.NS2_RUN_DIR=folder;process.env.HBMENU_NRO=path.join(config.payload,'hbmenu.nro');
+    const files=config.files||await kaihen.resolvePayload(config.payload);
+    process.env.NS2_RUN_DIR=folder;process.env.HBMENU_NRO=files.hbmenu;
     const client=await tools(folder);
     record={...record,session:path.basename(run),workspace:folder,started:new Date().toISOString(),
       kaihenRelease:config.manifest?.release||null,kaihenArchiveSha256:config.manifest?.archiveSha256||null,
@@ -119,8 +121,7 @@ async function activateHeld(root,run,{send=emit,verify,probe,info,prepare=worksp
     mutated=true;
     record.frontend=await promote({run,folder,payload:config.payload,previous:checked.previous,tools:client,send});
     send('kaihen_loading',{message:'Preparando hbmenu, OunceShell e ambiente homebrew no SD...'});
-    const launched=await client.start(path.join(config.payload,'hen/main'),path.join(config.payload,'bootstrap.bin'),
-      path.join(config.payload,'game/main'),[{source:path.join(config.payload,'programs/ounceshell.nro'),target:'/switch/ounceshell/ounceshell.nro'}]);
+    const launched=await client.start(files.hen,files.bootstrap,files.game,files.extras);
     const proof=kaihen.verifyStartup(await read(launched.file),path.basename(run));
     check(proof.pid===String(launched.pid),'O processo HEN difere do registro nativo.');
     ready=true;record={...record,...proof,ready:true,launcherOpened:false,homebrewOpened:false};

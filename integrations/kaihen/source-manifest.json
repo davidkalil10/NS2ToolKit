@@ -4,10 +4,10 @@
                     {
                         "name":  "kaihen",
                         "repository":  "https://github.com/ouncebrew/kaihen",
-                        "revision":  "3695f364f9270686aa72cc39627bb1281752b2d3",
-                        "url":  "https://codeload.github.com/ouncebrew/kaihen/zip/3695f364f9270686aa72cc39627bb1281752b2d3",
-                        "file":  "kaihen-3695f364f9270686aa72cc39627bb1281752b2d3.zip",
-                        "sha256":  "634c0d8c5b1d3e9d025f9cb03e8771e3ee3ab54c31d84eb8dae8e01e870f25e9"
+                        "revision":  "8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
+                        "url":  "https://codeload.github.com/ouncebrew/kaihen/zip/8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
+                        "file":  "kaihen-8f76252273dd6b60d53c77d9b2a9e602ed2415e9.zip",
+                        "sha256":  "d7b01b42303ff28d41efc8d4209768fa9edd953545897eb4d974a3df9a659d8c"
                     },
                     {
                         "name":  "hbloader",

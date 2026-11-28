@@ -28,7 +28,9 @@ try {
         if($taskExpandedBytes -gt 268435456){throw 'Pacote kaiHEN excede o limite de extracao.'}
         if(-not $taskName.EndsWith('/')){$taskFiles[$taskName]=$taskEntry}
     }
-    foreach($taskRequired in @('bootstrap.bin','ro/main','hen/main','game/main','hbmenu.nro','programs/ounceshell.nro')){
+    $taskSdcardLayout=$taskFiles.ContainsKey('sdcard/kaihen/bin/ro/main')
+    $taskRequiredList=if($taskSdcardLayout){@('bootstrap.bin','sdcard/kaihen/bin/ro/main','sdcard/kaihen/bin/hen/main','sdcard/kaihen/bin/game/main','sdcard/hbmenu.nro','sdcard/switch/ounceshell/ounceshell.nro')}else{@('bootstrap.bin','ro/main','hen/main','game/main','hbmenu.nro','programs/ounceshell.nro')}
+    foreach($taskRequired in $taskRequiredList){
         if(-not $taskFiles.ContainsKey($taskRequired)){throw ('Pacote kaiHEN incompleto: '+$taskRequired)}
     }
     $taskNew=-not(Test-Path -LiteralPath $taskPayload)

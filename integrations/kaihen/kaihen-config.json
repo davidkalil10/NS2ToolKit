@@ -1,18 +1,18 @@
 {
   "format": "ns2toolkit-kaihen-config-v1",
-  "release": "20261117.1",
-  "kaihenCommit": "3695f364f9270686aa72cc39627bb1281752b2d3",
+  "release": "20261127.1",
+  "kaihenCommit": "8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
   "hostCommit": "28f03b5895e5569d8fbc35cbed84906b8f0a65b2",
   "archive": {
-    "file": "kaiHEN-20261117.1.zip",
-    "url": "https://github.com/ouncebrew/kaihen/releases/download/20261117.1/kaiHEN-20261117.1.zip",
-    "sha256": "3f7ded0b360b2f0bf97f8e958c3bfe93a8d76dd8d43ce2e8f7d060e647ad0978"
+    "file": "kaiHEN-20261127.1.zip",
+    "url": "https://github.com/ouncebrew/kaihen/releases/download/20261127.1/kaiHEN-20261127.1.zip",
+    "sha256": "0c64111062a85fd9a796ed2e0dda0c20cf279812cd16c43d9c85535752b3a4d1"
   },
   "compatibility": {
     "profile": "held-fs-kaihen-v1",
     "bootstrapArgumentBytes": 432,
     "startOperation": 10,
-    "sdkRelease": "20261117",
+    "sdkRelease": "20261127",
     "henProtocolVersion": 7
   },
   "localPatches": [
@@ -24,10 +24,10 @@
     {
       "name": "kaihen",
       "repository": "https://github.com/ouncebrew/kaihen",
-      "revision": "3695f364f9270686aa72cc39627bb1281752b2d3",
-      "url": "https://codeload.github.com/ouncebrew/kaihen/zip/3695f364f9270686aa72cc39627bb1281752b2d3",
-      "file": "kaihen-3695f364f9270686aa72cc39627bb1281752b2d3.zip",
-      "sha256": "634c0d8c5b1d3e9d025f9cb03e8771e3ee3ab54c31d84eb8dae8e01e870f25e9"
+      "revision": "8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
+      "url": "https://codeload.github.com/ouncebrew/kaihen/zip/8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
+      "file": "kaihen-8f76252273dd6b60d53c77d9b2a9e602ed2415e9.zip",
+      "sha256": "d7b01b42303ff28d41efc8d4209768fa9edd953545897eb4d974a3df9a659d8c"
     },
     {
       "name": "hbloader",

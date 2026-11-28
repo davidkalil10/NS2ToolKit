@@ -1,14 +1,14 @@
 {
-    "release":  "20261117.1",
-    "kaihenCommit":  "3695f364f9270686aa72cc39627bb1281752b2d3",
+    "release":  "20261127.1",
+    "kaihenCommit":  "8f76252273dd6b60d53c77d9b2a9e602ed2415e9",
     "hostCommit":  "28f03b5895e5569d8fbc35cbed84906b8f0a65b2",
-    "archiveSha256":  "3f7ded0b360b2f0bf97f8e958c3bfe93a8d76dd8d43ce2e8f7d060e647ad0978",
-    "configurationSha256":  "2c2c85939e852d96a4a50f918c8e0478127f0ca854ed17bdc92387b00b6df368",
+    "archiveSha256":  "0c64111062a85fd9a796ed2e0dda0c20cf279812cd16c43d9c85535752b3a4d1",
+    "configurationSha256":  "5238e56cc144b0820904f18f8e48bd24771eb7c8bc928d9decc97fc6b441bdcb",
     "compatibility":  {
                           "profile":  "held-fs-kaihen-v1",
                           "bootstrapArgumentBytes":  432,
                           "startOperation":  10,
-                          "sdkRelease":  "20261117",
+                          "sdkRelease":  "20261127",
                           "henProtocolVersion":  7
                       },
     "localPatches":  [
@@ -142,10 +142,7 @@
                       "run.cjs":  "e0f7b76e6d97c5931d20343101edce495454d9334c28f6d01ef811a93362b602"
                   },
     "payloadFiles":  {
-                         "bootstrap.bin":  "92481a1622ccde9978d789eec251d6d1d338c9bd1e6adbcc62f4057c2f188665",
-                         "game/main":  "cd57628d91f11784085c858438fb392add20c6126bf7411c43d5a3dc83048874",
-                         "hbmenu.nro":  "1a6c34c007577544aa4ace67adf405d9a740d509e2c0c4a2f3dcc9ad3514edff",
-                         "hen/main":  "b4f161e36482d50de006b3caee909eb8413a42b6593a602324cface3d2a5ead9",
+                         "bootstrap.bin":  "fab30a4f1758f640dcb7b3de218c33ea07e58a9e05bd9a91740dec8251d2cb4b",
                          "licenses/bzip2/LICENSE":  "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
                          "licenses/expat-MIT.txt":  "46336ab2fec900803e2f1a4253e325ac01d998efb09bc6906651f7259e636f76",
                          "licenses/freetype/FTL.TXT":  "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1",
@@ -163,6 +160,8 @@
                          "licenses/libogg-BSD.txt":  "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
                          "licenses/libounce-ISC.txt":  "c125684a685ad177fb5c4650ab33981702b6eaf8aec6aba0a9dfe1b0f103ad16",
                          "licenses/libpng/LICENSE":  "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+                         "licenses/libstdc++-GCC-runtime-exception.txt":  "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+                         "licenses/libstdc++-GPL-3.0.txt":  "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
                          "licenses/libvorbis-BSD.txt":  "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a",
                          "licenses/libwebp-BSD.txt":  "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
                          "licenses/libzstd/COPYING":  "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
@@ -176,14 +175,25 @@
                          "licenses/oniguruma-BSD.txt":  "ae266a1ad1c2ef50baf14a1a2993e926cd46d09c6cc8b0b3a8498e44da2746b8",
                          "licenses/ounceshell-GPL-3.0.txt":  "cc8d9e517e07489053ef15db5bf78652b30c0490b85fa9d670eb301fe0b10bd5",
                          "licenses/ouncevk/mesa-license.rst":  "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
-                         "licenses/ouncevk/README.md":  "cca7c02ca1295fdcaa031a41bc63461ed9fdbde14aedc28e9f871389e57a6e4d",
+                         "licenses/ouncevk/README.md":  "e402176ce55904b11aedb2c10eac1e1955a9a8a78e5b8e12785c4b19a6b9e1ab",
                          "licenses/ouncevk/zlib-license.txt":  "807c3a7dd7f6203b3dae80e28c3064f231c333685488541825b040081087fc4d",
                          "licenses/physfs-zlib.txt":  "111b286674ab4720fd1b693ef8628a94bca8f06484d5fe3d75bd6db22fdc1cb2",
                          "licenses/sdl2_image/COPYING.txt":  "13240ed78c8726c510b9634976430d3d3a9ea2d1ced3214119766e9e71568a35",
                          "licenses/sdl2_ttf/LICENSE.txt":  "a0e8ce06504966e45088ee1cc7583cc8af9aac615d4cf56d47d847da9cb15139",
                          "licenses/sdl2-zlib.txt":  "9928507f684c1965d07f2b6ef4b4723d5efc2f6b4ab731f743a413c51c319927",
                          "licenses/zlib/LICENSE":  "807c3a7dd7f6203b3dae80e28c3064f231c333685488541825b040081087fc4d",
-                         "programs/ounceshell.nro":  "e506fab96b6031831cfbf3cf9459ed70f0bda92f6d619f8230b8e0a000165735",
-                         "ro/main":  "2e577a4c680a3ba580bcda2f8d41ada443cb33cad79e06230ce4bcf6700661b7"
+                         "sdcard/hbmenu.nro":  "7d7d6ae826c5744e5ca075480837798dfb1f15b82146d98b1457668b10e401da",
+                         "sdcard/kaihen/bin/game/main":  "b988d45167ac52e1fa777fe71fcde1a21c92d29512f0540c1f7402a3462e161e",
+                         "sdcard/kaihen/bin/hen/main":  "10bd5c8e702d88c821f6a3af1e0d37668ce9f0649f0005d745a45c05196dffce",
+                         "sdcard/kaihen/bin/ro/main":  "22f7954c015ec144bb3bc5d57fea592685156940b0b4d4f3b9d53cb1588644ea",
+                         "sdcard/kaihen/lib/libEGL.so.1":  "02df70d8d7d7a5d150de2fb72455fe04fab0bb2f7451e6606f4da2c31e1e3120",
+                         "sdcard/kaihen/lib/libGL.so.1":  "66d8131cdbea276cfd1147a6a9ee7cc6f918bda7249c2b43b5beb3f63b3856ae",
+                         "sdcard/kaihen/lib/libGLESv2.so.2":  "a55d9de52f315899143cd5d8c8ff785ac16a31aef68ccc6942c4065264d2bdc2",
+                         "sdcard/kaihen/lib/libounce.so.1":  "8b69349df178a1861d782a47aabfc7668cbc32e2f7a0061783e1fe641b94e881",
+                         "sdcard/kaihen/lib/libouncevk.so.1":  "9bc713564fbcf8b26cb0ff3733996d989b864d519e1c9ac05a3256fc0af664fb",
+                         "sdcard/kaihen/lib/libouncevk-gl.so.1":  "65b927e5f5117450690f7d7c09ceafa939486ac935a22d79e349028098168f4b",
+                         "sdcard/kaihen/lib/libstdc++.so.6":  "559276ade71fcec0a6f72304871d8774843448aec1154465132efb3318117c8c",
+                         "sdcard/kaihen/lib/libvulkan.so.1":  "93f7b556817df5f7b0aa0a32a75aabd923a907714d82b3ae85a12c4f70ca67c0",
+                         "sdcard/switch/ounceshell/ounceshell.nro":  "f84cd7ec9851c1bdd27102e5524c2270ce972fcc3f9b13058b71918e8064b0ea"
                      }
 }

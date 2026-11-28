@@ -9,6 +9,25 @@ function safeFile(base,name){
   if(typeof name!=='string'||path.isAbsolute(name)||name.includes('\\')||name.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Caminho inválido no pacote kaiHEN.');
   return path.join(base,...name.split('/'));
 }
+async function resolvePayload(payload){
+  let isSdcard=false;
+  try{await fs.access(path.join(payload,'sdcard/kaihen/bin/ro/main'));isSdcard=true;}catch(e){if(e.code!=='ENOENT')throw e;}
+  const ro=path.join(payload,isSdcard?'sdcard/kaihen/bin/ro/main':'ro/main');
+  const hen=path.join(payload,isSdcard?'sdcard/kaihen/bin/hen/main':'hen/main');
+  const game=path.join(payload,isSdcard?'sdcard/kaihen/bin/game/main':'game/main');
+  const bootstrap=path.join(payload,'bootstrap.bin');
+  const hbmenu=path.join(payload,isSdcard?'sdcard/hbmenu.nro':'hbmenu.nro');
+  const ounceshell=path.join(payload,isSdcard?'sdcard/switch/ounceshell/ounceshell.nro':'programs/ounceshell.nro');
+  const extras=[{source:ounceshell,target:'/switch/ounceshell/ounceshell.nro'}];
+  if(isSdcard){
+    const libDir=path.join(payload,'sdcard/kaihen/lib');
+    try{
+      const entries=(await fs.readdir(libDir,{withFileTypes:true})).filter(e=>e.isFile()).map(e=>e.name).sort();
+      for(const name of entries)extras.push({source:path.join(libDir,name),target:'/kaihen/lib/'+name});
+    }catch(e){if(e.code!=='ENOENT')throw e;}
+  }
+  return {isSdcard,ro,hen,game,bootstrap,hbmenu,ounceshell,extras};
+}
 async function verifyRuntime(root){
   const {config,configurationSha256,base,paths}=await loadConfig(root);
   const manifest=await read(path.join(base,'runtime-manifest.json'));
@@ -21,9 +40,10 @@ async function verifyRuntime(root){
     if(!rows||!Object.keys(rows).length)throw Error('Manifesto kaiHEN incompleto.');
     for(const [name,expected]of Object.entries(rows))if(sha(await fs.readFile(safeFile(directory,name)))!==expected)throw Error('Arquivo kaiHEN alterado: '+name);
   }
-  for(const name of ['ro/main','hen/main','game/main'])if((await fs.readFile(safeFile(payload,name))).toString('ascii',0,4)!=='NSO0')throw Error('Executável kaiHEN inválido: '+name);
-  for(const name of ['hbmenu.nro','programs/ounceshell.nro'])if((await fs.readFile(safeFile(payload,name))).toString('ascii',16,20)!=='NRO0')throw Error('Homebrew inválido: '+name);
-  return {base,payload,manifest,configuration:config};
+  const files=await resolvePayload(payload);
+  for(const file of [files.ro,files.hen,files.game])if((await fs.readFile(file)).toString('ascii',0,4)!=='NSO0')throw Error('Executável kaiHEN inválido: '+path.relative(payload,file));
+  for(const file of [files.hbmenu,files.ounceshell])if((await fs.readFile(file)).toString('ascii',16,20)!=='NRO0')throw Error('Homebrew inválido: '+path.relative(payload,file));
+  return {base,payload,files,manifest,configuration:config};
 }
 function verifyStartup(record,session){
   if(record.session!==session||record.complete!==true||record.joined!==true||record.operation!==10||record.result!==0||record.channelRestoreResult!==0||
@@ -55,7 +75,8 @@ async function run(root,host,{send=emit,verify=verifyRuntime,acquire,launch,moni
     else send('status',{message:'A operação já está no console. Aguarde; não interrompa a inicialização.'});
   }});
   console.log=(...args)=>{originalLog(...args);monitor.line(format(...args));if(monitor.frontend&&!readySeen){readySeen=true;readyResolve(monitor.folder);}};
-  process.env.NS2_RO_IMAGE=path.join(payload,'ro/main');process.env.NS2_BASIC_ARITY='5';process.env.NS2_WORKSPACE=path.join(root,'runs');
+  const files=runtime.files||await resolvePayload(payload);
+  process.env.NS2_RO_IMAGE=files.ro;process.env.NS2_BASIC_ARITY='5';process.env.NS2_WORKSPACE=path.join(root,'runs');
   delete process.env.NS2_RUN_DIR;
   let acquisition;
   try{
@@ -67,11 +88,10 @@ async function run(root,host,{send=emit,verify=verifyRuntime,acquire,launch,moni
     if(!state.verified||state.rpc?.state!=='listening'||state.completed)throw Error('A sessão kaiHEN não está pronta.');
     await fs.writeFile(path.join(runFolder,'painel-session-invalid.json'),JSON.stringify({reason:'Sessão exclusiva do modo kaiHEN; não usar para backups, FTP ou mods GBA.'}));
     await fs.writeFile(path.join(runFolder,'painel-operation.lock'),JSON.stringify({pid:process.pid,operation:'kaihen'}),{flag:'wx'});
-    process.env.NS2_RUN_DIR=runFolder;process.env.HBMENU_NRO=path.join(payload,'hbmenu.nro');
+    process.env.NS2_RUN_DIR=runFolder;process.env.HBMENU_NRO=files.hbmenu;
     send('kaihen_loading',{message:'Preparando hbmenu, OunceShell e ambiente homebrew no SD...'});
     const start=launch||require(path.join(runFolder,'switch2/ro/start-hen.cjs')).main;
-    const result=await start(path.join(payload,'hen/main'),path.join(payload,'bootstrap.bin'),path.join(payload,'game/main'),[
-      {source:path.join(payload,'programs/ounceshell.nro'),target:'/switch/ounceshell/ounceshell.nro'}]);
+    const result=await start(files.hen,files.bootstrap,files.game,files.extras);
     proof=verifyStartup(await read(result.file),path.basename(runFolder));
     if(proof.pid!==String(result.pid))throw Error('O processo HEN difere do registro da inicialização.');
     started=true;
@@ -98,7 +118,7 @@ async function run(root,host,{send=emit,verify=verifyRuntime,acquire,launch,moni
     for(const [key,value]of Object.entries(oldEnv)){if(value===undefined)delete process.env[key];else process.env[key]=value;}
   }
 }
-module.exports={Monitor,verifyStartup,verifyRuntime,run};
+module.exports={Monitor,verifyStartup,resolvePayload,verifyRuntime,run};
 if(require.main===module){
   const args=process.argv.slice(2);
   const task=args[0]==='--session'&&args.length===2

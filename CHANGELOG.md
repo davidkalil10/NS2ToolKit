@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.1.12 — 28 de novembro de 2026
+
+- Atualiza o pacote homebrew para **kaiHEN 20261127.1** (`hbmenu`, `OunceShell` e bibliotecas compartilhadas `/kaihen/lib/*.so*` com suporte a homebrews linkadas dinamicamente e limpeza automática do `ldr:ro`).
+- Adiciona suporte ao novo layout `sdcard/` da release do kaiHEN em `Preparar-Kaihen.ps1`, `painel-kaihen.cjs` e `painel-kaihen-held.cjs`, mantendo compatibilidade com o layout legado.
+- Preserva o host Windows, o fluxo 4/4 e os módulos de saves, backups e FTP.
+
 ## 0.1.11 — 21 de novembro de 2026
 
 - Atualiza o pacote homebrew para kaiHEN 20261117.1; reconexão 4/4 e reativação do hbmenu confirmadas no console.
